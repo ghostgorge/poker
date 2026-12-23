@@ -27,6 +27,7 @@ const rec = (id) => { const [n, w] = played(id); return n ? `${n} 局 ${w} 胜` 
           <button v-else class="btn primary" @click="emit('open', 'doudizhu')">来一局斗地主</button>
           <button class="btn" @click="luck">随便挑一种</button>
           <button class="btn ghost" @click="emit('settings')">牌桌设置</button>
+          <claude-share class="share" />
         </div>
       </div>
       <MiniFan class="heroFan" cards="J17 S13 H12 C11 D14 J16" :spread="12" />

@@ -17,7 +17,7 @@ const rec = (k) => { const s = stats[p.meta.id]?.[k]; return s?.[0] ? `${s[0]} �
   <Dialog wide :label="`${meta.name} 开局设置`" @close="emit('close')">
     <div class="setup">
       <div class="cover" :style="{ '--h': hue }"><h2>{{ meta.name }}</h2><p>{{ meta.goal }}</p><MiniFan :cards="meta.cover" :spread="15" /></div>
-      <form class="cfg" @submit.prevent="emit('start', { level, options: { ...options } })">
+      <div class="cfg">
         <fieldset class="levels">
           <legend>难度</legend>
           <label v-for="(n, k) in LEVELS" :key="k" :class="{ on: level === k }">
@@ -29,8 +29,8 @@ const rec = (k) => { const s = stats[p.meta.id]?.[k]; return s?.[0] ? `${s[0]} �
           <legend>{{ o.name }}</legend>
           <label v-for="v in o.vals" :key="v[0]" :class="{ on: options[o.id] === v[0] }"><input v-model="options[o.id]" type="radio" :name="o.id" :value="v[0]" />{{ v[1] }}</label>
         </fieldset>
-        <button class="btn primary big" type="submit">开始</button>
-      </form>
+        <button class="btn primary big" type="button" @click="emit('start', { level, options: { ...options } })">开始</button>
+      </div>
       <div class="rules"><h3>怎么玩</h3><ul><li v-for="r in meta.rules" :key="r">{{ r }}</li></ul></div>
     </div>
   </Dialog>

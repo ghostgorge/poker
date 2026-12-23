@@ -64,9 +64,9 @@ async function ask(text) {
       <ol v-else-if="tab === 'log'" class="log"><li v-for="(x, i) in log" :key="i">{{ x }}</li><li v-if="!log.length" class="dim">还没有记录。</li></ol>
       <div v-else class="ruleText"><p><b>{{ meta.goal }}</b></p><ul><li v-for="r in meta.rules" :key="r">{{ r }}</li></ul></div>
     </div>
-    <form v-if="tab === 'coach' && kind" class="askbar" @submit.prevent="ask(q)">
+    <div v-if="tab === 'coach' && kind" class="askbar">
       <div class="quick"><button v-for="c in chips" :key="c" type="button" :disabled="busy" @click="ask(c)">{{ c }}</button></div>
-      <div class="line"><input id="coach-q" v-model="q" maxlength="200" placeholder="问教练" aria-label="问教练" autocomplete="off" /><button v-if="busy" type="button" class="btn" @click="ctl.abort()">停</button><button v-else class="btn primary" :disabled="!q.trim()">问</button></div>
-    </form>
+      <div class="line"><input id="coach-q" v-model="q" maxlength="200" placeholder="问教练" aria-label="问教练" autocomplete="off" @keydown.enter="$event.isComposing || ask(q)" /><button v-if="busy" type="button" class="btn" @click="ctl.abort()">停</button><button v-else type="button" class="btn primary" :disabled="!q.trim()" @click="ask(q)">问</button></div>
+    </div>
   </aside>
 </template>

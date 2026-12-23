@@ -37,11 +37,12 @@ svg { display: block }
 
 /* —— 大厅 —— */
 .lobby { min-height: 100%; background: radial-gradient(1100px 620px at 74% 4%, var(--c1), transparent 72%), var(--c2) }
-.hero { position: relative; display: flex; align-items: center; min-height: min(430px, 56vh); padding: 36px max(5vw, 16px) 30px; overflow: hidden }
+.hero { position: relative; display: flex; align-items: center; min-height: min(430px, 56vh); padding: max(36px, env(safe-area-inset-top, 0px)) max(5vw, 16px) 30px; overflow: hidden }
 .heroText { position: relative; z-index: 2; max-width: 460px }
 .hero h1 { font-size: clamp(56px, 9vw, 104px); line-height: 1; margin-bottom: 14px }
 .hero p { font-size: 17px; max-width: 25em; margin-bottom: 22px }
-.heroBtns { display: flex; flex-wrap: wrap; gap: 10px }
+.heroBtns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.share { --claude-color: var(--paper); --claude-background: #0003; --claude-radius: 12px; --claude-height: 44px }
 .minifan { position: relative; display: block; pointer-events: none }
 .mc { position: absolute; left: 50%; bottom: 0; width: var(--w); aspect-ratio: 5/7; margin-left: calc(var(--w) / -2); border-radius: calc(var(--w) * .08); background: #fffdf6; overflow: hidden; box-shadow: 0 2px 6px #0005; transform-origin: 50% 160%; transform: rotate(var(--a)); transition: transform .35s cubic-bezier(.2, .8, .2, 1) }
 .mc svg, .card svg { width: 100%; height: 100% }
@@ -224,8 +225,8 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .panel nav .ic { margin-left: auto }
 .pbody { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 6px 16px 16px; font-size: 15px }
 .dim { color: #6d5a48 }
-.msg { white-space: pre-wrap; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: #f3e6cb; margin: 8px 24px 8px 0; line-height: 1.65 }
-.msg.me { background: var(--c2); color: #fff; margin: 8px 0 8px 40px; border-radius: 14px 14px 4px }
+.msg { width: fit-content; max-width: 94%; white-space: pre-wrap; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: #f3e6cb; margin: 8px 24px 8px 0; line-height: 1.65 }
+.msg.me { background: var(--c2); color: #fff; margin: 8px 0 8px auto; border-radius: 14px 14px 4px }
 .msg.err { background: #f8d9d0; color: #7d1f14 }
 .log li { padding: 5px 0; border-bottom: 1px solid #ecdcbc }
 .askbar { padding: 10px 12px max(12px, env(safe-area-inset-bottom, 0px)); display: grid; gap: 8px; border-top: 1px solid #e5d5b6 }
@@ -263,7 +264,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
   .rules { padding: 14px 18px 24px }
 }
 @media (max-width: 640px) {
-  .hero { min-height: 430px; align-items: flex-start; padding-top: 30px }
+  .hero { min-height: 430px; align-items: flex-start; padding-top: max(30px, env(safe-area-inset-top, 0px)) }
   .heroFan { right: 50%; bottom: 44px; --w: 104px }
   .heroBtns { gap: 8px }
   .heroBtns .btn { padding: 0 14px; font-size: 17px }

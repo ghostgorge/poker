@@ -1,9 +1,8 @@
 // AI 教练：在 Claude 里用 sample 能力，自己部署时走 /api/coach，两者都没有就不显示
-let kind // undefined 未探测；'claude' | 'api' | ''
-let sample
-export async function ready() {
-  if (kind !== undefined) return kind
-  kind = ''
+let kind = '' // 'claude' | 'api' | ''（没有可用的大模型）
+let sample, probing
+export const ready = () => (probing ||= probe())
+async function probe() {
   try {
     if (window.claude?.use) { sample = await window.claude.use('sample'); if (sample) return (kind = 'claude') }
   } catch { /* 继续试接口 */ }
@@ -31,9 +30,13 @@ ${history.length ? `\n之前的对话：\n${history.slice(-6).map((m) => `${m.me
 /** onText(到目前为止的全文)；返回最终文本 */
 export async function askCoach(input, { onText, signal }) {
   if (kind === 'claude') {
-    let last = ''
-    const r = await sample(input, { onText: (t) => { last = typeof t === 'string' ? t : t?.text || last; onText(last) }, signal, cache: false })
-    return r?.text || last
+    try {
+      const r = await sample(input, { onText: ({ text }) => onText(text === 'Thinking...' ? '' : text), signal, cache: false })
+      return r.text
+    } catch (e) {
+      if (signal?.aborted) throw e
+      throw new Error({ not_granted: '没有得到使用 Claude 的许可，教练暂时不能回答', rate_limited: '问得太快了，歇一会儿再来' }[e?.code] || '教练暂时联系不上，稍后再试')
+    }
   }
   const r = await fetch('api/coach', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: input }), signal })
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `教练暂时联系不上（${r.status}）`)
