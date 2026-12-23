@@ -67,7 +67,13 @@ DEEPSEEK_API_KEY=你的密钥 npm start
 | `COACH_MODEL` | 模型名 | `deepseek-flash` |
 | `COACH_RATE` | 每个 IP 每分钟最多提问次数 | 12 |
 
-只把 `dist/` 放到静态网站上时没有服务器，教练不可用。
+只把 `dist/` 放到静态网站上（包括 GitHub Pages）时没有服务器，教练不可用。不要把密钥写进网页代码，任何人都能看到。
+
+## 发布到 GitHub Pages
+
+`.github/workflows/pages.yml` 会在每次推送到 `master` 后跑测试、构建并发布，地址是 <https://ghostgorge.github.io/poker/>。
+
+第一次使用前，在仓库的 Settings → Pages 里把 Source 选成 GitHub Actions。Pages 只能放静态文件，所以那里没有 AI 教练，其余功能都一样。
 
 ## 新增一种玩法
 
